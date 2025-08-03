@@ -1,0 +1,11 @@
+Component,Primary Color,Accent Color,Typography,Responsive Breakpoints
+Header/Navigation Bar,#0A0A1A,#E6397E,Montserrat Bold,All devices
+User Profile Card,#1E1E2F,#553366,Poppins Semi-Bold,Mobile: Stack vertically
+Meeting Dashboard,#0A0A1A,#E6397E,Montserrat Bold,"Desktop primary, mobile adaptive"
+Transcript Viewer,#FFFFFF,#D8D8D8,Open Sans Regular,Mobile: Full screen overlay
+Action Items Panel,#E6397E,#553366,Montserrat Medium,Mobile: Collapsible sidebar
+Analytics Dashboard,#0A0A1A,#E6397E,Montserrat Bold,"Desktop: Grid, Mobile: Stack"
+Settings Panel,#1E1E2F,#D8D8D8,Poppins Semi-Bold,Mobile: Full screen modal
+Mobile Sidebar,#0A0A1A,#E6397E,Montserrat Medium,Mobile only component
+Search Interface,#FFFFFF,#E6397E,Open Sans Regular,All devices with voice input
+CRM Integration Panel,#553366,#E6397E,Poppins Semi-Bold,Desktop primary

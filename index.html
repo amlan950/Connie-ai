@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoNNIE AI - Conversation Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-text">CoNNIE AI</span>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="meetings">Meetings</button>
+                <button class="nav-btn" data-section="analytics">Analytics</button>
+                <button class="nav-btn" data-section="crm">CRM</button>
+                <button class="nav-btn" data-section="settings">Settings</button>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Search meetings, insights, actions..." id="searchInput">
+                <button class="voice-search-btn" title="Voice Search">🎤</button>
+            </div>
+            <button class="notification-btn" title="Notifications">
+                <span class="notification-icon">🔔</span>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="user-profile-dropdown">
+                <button class="profile-btn" id="profileBtn">
+                    <div class="avatar">AC</div>
+                    <span class="user-name">Alex Chen</span>
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="dropdown-menu" id="profileDropdown">
+                    <div class="dropdown-item">View Profile</div>
+                    <div class="dropdown-item">Account Settings</div>
+                    <div class="dropdown-item">Team Management</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item">Sign Out</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Recent Meetings</h3>
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+            </div>
+            
+            <div class="quick-actions">
+                <button class="quick-action-btn primary">
+                    <span class="icon">🔴</span>
+                    Start Recording
+                </button>
+                <button class="quick-action-btn secondary">
+                    <span class="icon">📅</span>
+                    Schedule Meeting
+                </button>
+                <button class="quick-action-btn secondary">
+                    <span class="icon">📊</span>
+                    View Reports
+                </button>
+            </div>
+
+            <div class="meeting-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="sales">Sales</button>
+                <button class="filter-btn" data-filter="onboarding">Onboarding</button>
+                <button class="filter-btn" data-filter="internal">Internal</button>
+            </div>
+
+            <div class="recent-meetings-list" id="recentMeetingsList">
+                <!-- Meetings will be populated by JavaScript -->
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="dashboard">
+                <div class="welcome-header">
+                    <h1>Good evening, Alex 👋</h1>
+                    <p>Here's what's happening with your meetings today</p>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-content">
+                            <h3 id="totalMeetings">127</h3>
+                            <p>Total Meetings</p>
+                            <span class="metric-change positive">+12% this month</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">✅</div>
+                        <div class="metric-content">
+                            <h3 id="actionItemsCompleted">342</h3>
+                            <p>Action Items Completed</p>
+                            <span class="metric-change positive">+8% this week</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🔄</div>
+                        <div class="metric-content">
+                            <h3 id="crmUpdates">89</h3>
+                            <p>CRM Updates</p>
+                            <span class="metric-change positive">+15% this week</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⏰</div>
+                        <div class="metric-content">
+                            <h3 id="timeSaved">23.5h</h3>
+                            <p>Time Saved</p>
+                            <span class="metric-change positive">+5.2h this week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oprah Insights -->
+                <div class="insights-section">
+                    <h2>🎯 Oprah Insights</h2>
+                    <div class="insights-grid" id="oprahInsights">
+                        <!-- Insights will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Recent Meetings & Actions -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recent Meeting Summaries</h3>
+                            <button class="view-all-btn">View All</button>
+                        </div>
+                        <div class="meeting-summaries" id="meetingSummaries">
+                            <!-- Meeting summaries will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Action Items</h3>
+                            <button class="view-all-btn">Manage All</button>
+                        </div>
+                        <div class="action-items" id="actionItems">
+                            <!-- Action items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Chart -->
+                <div class="chart-section">
+                    <h3>Meeting Trends</h3>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="meetingTrendsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meetings Section -->
+            <section class="content-section" id="meetings">
+                <div class="section-header">
+                    <h2>Meetings</h2>
+                    <button class="btn-primary">New Meeting</button>
+                </div>
+                
+                <div class="meeting-interface">
+                    <div class="meeting-controls">
+                        <button class="recording-btn" id="recordingBtn">
+                            <span class="icon">🔴</span>
+                            Start Recording
+                        </button>
+                        <div class="meeting-status">
+                            <span class="status-indicator"></span>
+                            <span class="status-text">Ready to Record</span>
+                        </div>
+                    </div>
+
+                    <div class="meeting-content-grid">
+                        <div class="transcript-panel">
+                            <h3>Live Transcript</h3>
+                            <div class="transcript-viewer" id="transcriptViewer">
+                                <p class="transcript-placeholder">Start recording to see live transcript...</p>
+                            </div>
+                        </div>
+
+                        <div class="insights-panel">
+                            <h3>AI Insights</h3>
+                            <div class="live-insights" id="liveInsights">
+                                <p class="insights-placeholder">AI insights will appear during the meeting...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="participants-panel">
+                        <h3>Participants</h3>
+                        <div class="participants-list" id="participantsList">
+                            <div class="participant">
+                                <div class="avatar small">AC</div>
+                                <span>Alex Chen (You)</span>
+                                <span class="participant-status">Host</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section class="content-section" id="analytics">
+                <div class="section-header">
+                    <h2>Analytics & Performance</h2>
+                    <div class="date-filter">
+                        <select class="form-control">
+                            <option>Last 30 days</option>
+                            <option>Last quarter</option>
+                            <option>Last year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Meeting Distribution</h3>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="meetingDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Action Item Completion Rate</h3>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="completionRateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CRM Section -->
+            <section class="content-section" id="crm">
+                <div class="section-header">
+                    <h2>CRM Integration</h2>
+                    <button class="btn-outline">Sync Now</button>
+                </div>
+
+                <div class="crm-status-cards">
+                    <div class="status-card connected">
+                        <div class="status-icon">✅</div>
+                        <h3>Airtable</h3>
+                        <p>Connected & Syncing</p>
+                        <span class="last-sync">Last sync: 2 min ago</span>
+                    </div>
+                    <div class="status-card connected">
+                        <div class="status-icon">✅</div>
+                        <h3>Salesforce</h3>
+                        <p>Connected & Syncing</p>
+                        <span class="last-sync">Last sync: 5 min ago</span>
+                    </div>
+                    <div class="status-card disconnected">
+                        <div class="status-icon">⚠️</div>
+                        <h3>HubSpot</h3>
+                        <p>Connect to sync</p>
+                        <button class="connect-btn">Connect</button>
+                    </div>
+                </div>
+
+                <div class="recent-updates">
+                    <h3>Recent CRM Updates</h3>
+                    <div class="updates-list" id="crmUpdates">
+                        <!-- CRM updates will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="content-section" id="settings">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Profile Settings</h3>
+                        <div class="profile-settings">
+                            <div class="profile-avatar-section">
+                                <div class="avatar large">AC</div>
+                                <div class="profile-info">
+                                    <h4>Alex Chen</h4>
+                                    <p>Sales Director at TechCorp Solutions</p>
+                                    <button class="btn-outline small">Edit Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Notification Preferences</h3>
+                        <div class="settings-options">
+                            <label class="setting-option">
+                                <input type="checkbox" checked>
+                                <span>Email notifications for new insights</span>
+                            </label>
+                            <label class="setting-option">
+                                <input type="checkbox" checked>
+                                <span>Push notifications for action items</span>
+                            </label>
+                            <label class="setting-option">
+                                <input type="checkbox">
+                                <span>Weekly performance reports</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Integration Settings</h3>
+                        <div class="integration-list">
+                            <div class="integration-item">
+                                <span>Zoom Integration</span>
+                                <button class="toggle-btn active">ON</button>
+                            </div>
+                            <div class="integration-item">
+                                <span>Teams Integration</span>
+                                <button class="toggle-btn active">ON</button>
+                            </div>
+                            <div class="integration-item">
+                                <span>Google Calendar</span>
+                                <button class="toggle-btn">OFF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
